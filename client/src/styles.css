@@ -161,3 +161,164 @@ button, input { font: inherit; color: inherit; }
   .board-page.docked .stage { right: 0; }
   .dock { inset: 56px 0 64px 0; width: auto; border-left: 0; z-index: 3; }
 }
+/*0000000*/
+/* Boards page. Uses the tokens from styles.css (--ink, --slate, --mist, --line, --hi ...). */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.home { min-height: 100%; }
+.home-top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 32px; background: var(--paper); border-bottom: 1.5px solid var(--line);
+}
+.home-who { display: flex; align-items: center; gap: 10px; color: var(--slate); min-width: 0; }
+.home-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.avatar {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--hi); color: var(--ink); font-weight: 700; flex: none;
+}
+
+.home-main { max-width: 1040px; margin: 0 auto; padding: 44px 24px 72px; }
+.home-intro h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.home-intro p { color: var(--slate); margin-top: 8px; }
+
+/* ---- start + join ---- */
+.home-actions { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 28px; }
+.panel { border-radius: 14px; padding: 26px; display: flex; flex-direction: column; }
+.panel h2 { font-size: 1.2rem; letter-spacing: -0.01em; }
+.panel > p { margin: 4px 0 18px; font-size: 0.95rem; }
+.panel form { margin-top: auto; }
+.panel .row { display: flex; gap: 8px; }
+.panel input {
+  flex: 1; min-width: 0; padding: 11px 13px; border-radius: 9px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+}
+.panel input:focus { border-color: var(--ink); }
+.panel .btn { white-space: nowrap; }
+
+.panel.start { background: var(--ink); color: #fff; }
+.panel.start > p { color: #b9c3cf; }
+.panel.start input { border-color: transparent; }
+.panel.start input:focus { border-color: var(--hi); }
+.panel.start .btn.go { background: var(--hi); border-color: var(--hi); color: var(--ink); }
+.panel.start .btn.go:hover:not(:disabled) { filter: brightness(0.95); }
+.panel.start :focus-visible { outline-color: var(--hi); }
+.error.on-dark { color: #ffb3b3; margin-top: 10px; }
+
+.panel.join { background: var(--paper); border: 1.5px solid var(--line); }
+.panel.join > p { color: var(--slate); }
+
+/* ---- your boards ---- */
+.mine { margin-top: 48px; }
+.mine-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.mine-head h2 { font-size: 1.3rem; letter-spacing: -0.01em; }
+.count { background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.card { position: relative; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 0.15s, transform 0.15s; }
+.card:hover, .card:focus-within { border-color: var(--ink); }
+.card .open { display: block; color: var(--ink); text-decoration: none; }
+.card .open:focus-visible { outline-offset: -3px; }
+
+.thumb {
+  aspect-ratio: 5 / 3;
+  background-color: #f6f8fa;
+  background-image: radial-gradient(circle, #c5ced8 1.1px, transparent 1.3px);
+  background-size: 16px 16px;
+  border-bottom: 1.5px solid var(--line);
+}
+.sketch { width: 100%; height: 100%; display: block; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sketch .mark, .empty .mark { stroke: var(--hi); stroke-width: 7; }
+
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 14px; }
+.title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-chip { flex: none; font-size: 0.82rem; color: var(--slate); background: var(--mist); padding: 2px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+
+.copy {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  padding: 4px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, 0.95); color: var(--ink);
+  opacity: 0; transition: opacity 0.15s;
+}
+.card:hover .copy, .card:focus-within .copy, .copy:focus-visible { opacity: 1; }
+.copy:hover { border-color: var(--ink); }
+@media (hover: none) { .copy { opacity: 1; } }
+
+/* ---- empty + loading ---- */
+.empty { display: flex; align-items: center; gap: 24px; padding: 28px; border: 2px dashed var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.55); }
+.empty svg { width: 120px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.empty p { color: var(--slate); margin-top: 2px; }
+
+.skeleton .thumb { background: var(--mist); }
+.skeleton .meta { flex-direction: column; align-items: flex-start; }
+.skeleton .meta span { display: block; height: 12px; border-radius: 6px; background: var(--mist); }
+.skeleton .meta span:first-child { width: 60%; }
+.skeleton .meta span:last-child { width: 30%; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+}
+
+/* ---- small screens ---- */
+@media (max-width: 760px) {
+  .home-top { padding: 10px 16px; }
+  .home-name { display: none; }
+  .home-main { padding: 28px 16px 56px; }
+  .home-actions { grid-template-columns: 1fr; }
+  .panel { padding: 20px; }
+  .panel .row { flex-direction: column; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .empty { flex-direction: column; text-align: center; }
+}
+
+/*board------------------------------*/
+/* Extra styles for the board: zoom/pan, selection bar, view controls, help. Uses tokens from styles.css. */
+.board-page .stage { overflow: hidden; }
+.board-page .stage canvas { transform-origin: center; will-change: transform; }
+.stage canvas.can-pan { cursor: grab; }
+.stage canvas.panning { cursor: grabbing; }
+
+.tool:disabled { opacity: 0.35; cursor: default; }
+.tool:disabled:hover { background: transparent; }
+
+/* custom colour: a rainbow ring that shows the picked colour in the middle */
+.swatch.custom { position: relative; display: block; overflow: hidden; cursor: pointer;
+  background: conic-gradient(#e03131, #f08c00, #fcc419, #2f9e44, #1971c2, #9c36b5, #e03131); }
+.swatch.custom input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; }
+.swatch.custom.on { box-shadow: 0 0 0 2.5px var(--ink); background: var(--picked); }
+
+/* bar that appears while shapes are selected */
+.sel-bar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 4px;
+  padding: 4px 6px 4px 12px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.sel-bar span { margin-right: 6px; }
+
+/* zoom, grid and help controls */
+.view-bar { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 2px;
+  padding: 4px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; }
+.vbtn { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+.vbtn:hover { background: var(--mist); }
+.vbtn[aria-pressed="true"] { background: var(--hi); border-color: var(--ink); }
+.vbtn.zoom { min-width: 52px; font-variant-numeric: tabular-nums; }
+.vbtn.danger { color: var(--danger); }
+.vsep { width: 1.5px; height: 20px; margin: 0 4px; background: var(--line); }
+
+/* shortcuts dialog */
+.help-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(23, 32, 43, 0.45); }
+.help { width: min(560px, 100%); max-height: 90vh; overflow: auto; padding: 20px 22px; border-radius: 14px; background: var(--paper); }
+.help-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.help h2 { font-size: 1.2rem; }
+.help dl { margin: 0; display: grid; gap: 12px; }
+.help dt { font-weight: 700; font-size: 0.92rem; }
+.help dd { margin: 2px 0 0; color: var(--slate); font-size: 0.92rem; }
+
+@media (max-width: 700px) {
+  .sel-bar { top: 8px; }
+  .view-bar { right: 8px; bottom: 8px; }
+}
+
+/* short desktop screens: lay the tools out in two columns so they all fit without scrolling */
+@media (min-width: 701px) and (max-height: 900px) {
+  .board-page .tools { width: 108px; flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; padding: 10px 4px; }
+  .board-page .tools hr { flex-basis: 100%; width: auto; height: 0; margin: 4px 8px; }
+  .board-page .stage { left: 108px; }
+}
